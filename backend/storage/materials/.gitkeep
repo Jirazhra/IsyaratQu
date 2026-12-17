@@ -1,0 +1,2 @@
+Private media files are stored in per-material subdirectories.
+Do not expose this directory as a public web root.

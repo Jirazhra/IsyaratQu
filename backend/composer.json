@@ -1,0 +1,14 @@
+{
+    "name": "isyaratqu/backend",
+    "description": "Backend API untuk aplikasi IsyaratQu",
+    "type": "project",
+    "require": {
+        "php": "^8.3",
+        "vlucas/phpdotenv": "^5.8"
+    },
+    "autoload": {
+        "psr-4": {
+            "IsyaratQu\\": "src/"
+        }
+    }
+}

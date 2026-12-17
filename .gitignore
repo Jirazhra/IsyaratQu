@@ -1,0 +1,63 @@
+# Secrets and local configuration
+**/.env
+**/.env.*
+!**/.env.example
+**/.media_stream_signing_key
+
+# Dependencies, caches, and generated builds
+**/vendor/
+**/node_modules/
+**/.dart_tool/
+**/.pub-cache/
+**/.uv-cache/
+**/.venv/
+**/.dart-home/
+**/__pycache__/
+**/build/
+**/coverage/
+**/.gradle/
+**/.idea/
+/.vscode/
+
+# Backups, logs, temporary files, and archives
+/_backup/
+**/backups/
+/_logs/
+README_ADMIN_HANDOFF.md
+README_APPLY_PATCH.txt
+README_FIX.txt
+PATCH_INSTALL.txt
+*.log
+*.tmp
+*.swp
+*.zip
+
+# Reference publications without confirmed redistribution permission
+/*.pdf
+/references/text-extracts/
+
+# Raw third-party dataset and derived training rows (license not confirmed)
+/dataset/aasl/RGB ArSL dataset/
+/dataset/aasl/training_output/.venv/
+/dataset/aasl/training_output/.uv-cache/
+/dataset/aasl/training_output/.dart-home/
+/dataset/aasl/training_output/__pycache__/
+/dataset/aasl/training_output/*.csv
+/dataset/aasl/training_output/model_random_forest.json
+/dataset/aasl/training_output/training_run.log
+/dataset/aasl/training_output/abstention_candidate_margin.json
+
+# Database exports and local stores; keep only the reviewed SQL schema
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+
+# Backend runtime logs
+/backend/storage/logs/*
+!/backend/storage/logs/.gitkeep
+
+# Local backup copies
+**/*.bak
+*.bak

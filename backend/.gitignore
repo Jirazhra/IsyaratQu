@@ -1,0 +1,12 @@
+# Environment dan konfigurasi rahasia
+/.env
+/.env.*
+!/.env.example
+
+# Composer dependencies
+/vendor/
+
+# Log aplikasi
+/storage/logs/*.log
+!/storage/logs/.gitkeep
+/storage/.media_stream_signing_key

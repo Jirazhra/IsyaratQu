@@ -1,0 +1,36 @@
+
+name: isyaratqu_frontend
+description: IsyaratQu Flutter Web frontend.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  mediapipe_vision: ^0.6.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/character/ikon/
+    - assets/character/maskot/
+    - assets/images/
+    - assets/data/hijaiyah_inventory_manifest.csv
+    - assets/mediapipe/
+    - assets/models/kitabah/
+
+hooks:
+  user_defines:
+    mediapipe_vision:
+      tasks:
+        - hand_landmarker
+      models:
+        - hand_landmarker

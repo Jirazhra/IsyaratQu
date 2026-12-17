@@ -1,0 +1,251 @@
+BUSINESS REQUIREMENTS DOCUMENT (BRD)
+ISYARATQU - APLIKASI PEMBELAJARAN AL-QUR'AN ISYARAT
+Versi: 0.1 | Tanggal: 11 Desember 2026
+Status: Acuan kebutuhan proyek; bukan laporan fitur yang telah selesai.
+
+1. IDENTITAS DAN TUJUAN DOKUMEN
+Nama proyek: IsyaratQu.
+Keperluan: proyek UAS dan pameran angkatan pada 18 Desember 2026.
+Nama mata kuliah: [diisi tim].
+Nama kelompok: [diisi tim sesuai nama yang disepakati].
+Anggota dan pembagian tugas: [diisi tim].
+Platform: website dan Android.
+Operasional: lokal pada laptop pengembang; belum membutuhkan hosting publik.
+Teknologi yang disepakati: Flutter/Dart, backend PHP, MySQL, Laragon.
+Dokumen ini mengarahkan rancangan, frontend, backend, data, konten, dan pengujian agar tidak menyimpang dari konsep tim. Detail tabel, endpoint, paket, dan struktur folder diturunkan dalam rancangan teknis; jangan dianggap sudah ditetapkan oleh BRD ini.
+
+2. RUJUKAN DAN KEDUDUKANNYA
+R-01 Taska Fitri Hinayatul Hasanah, Fatimatuzzahro Pane, dan Fitri. IsyaratQu: Rancangan Aplikasi Latihan Mandiri Membaca Mushaf Al-Qur'an Isyarat dengan Umpan Balik Pengenalan Gerak Tangan sebagai Implementasi QS. 'Abasa [80]: 1-10. 2026. File: Taska Fitri Hinayatul Hasanah_IsyaratQu Rancangan Aplikasi_FT_PUTRI.pdf.
+Peran: gagasan, masalah, latihan, umpan balik, privasi, dan arah pengembangan.
+R-02 Pedoman-Membaca-Mushaf-Al-Quran-Isyarat.pdf, LPMQ Kementerian Agama RI, 2022.
+Peran: aturan isyarat, bentuk/orientasi tangan, huruf, harakat, tanda baca, metode kitabah. Bagian penting: Bab II; nomor halaman cetak dan nomor halaman PDF harus dibedakan saat inventarisasi.
+R-03 Panduan-Belajar-Membaca-Mushaf-Al-Quran-Isyarat-Versi-PDF-Website.pdf, LPMQ Kementerian Agama RI.
+Peran: urutan pembelajaran dan latihan; huruf dasar, harakat, lalu rangkaian.
+R-04 Juz-Amma-Metode-Kitabah.pdf, LPMQ Kementerian Agama RI.
+Peran: bacaan lanjutan. Buku tersedia tidak berarti seluruh Juz 'Amma wajib diterapkan sebelum pameran.
+R-05 IsyaratQu_fix.zip.
+Peran: acuan visual dan interaksi; berisi IsyaratQu_Mobile_fix dan IsyaratQu_website_fix berupa HTML/CSS/JavaScript. Bukan source Flutter, backend, atau database final. Contoh kuis dan progres browser bukan data produksi.
+
+Ketentuan sumber:
+- Kitabah mengikuti huruf, harakat, dan tanda baca tertulis. Jangan mencampur aturan tilawah sebagai aturan kitabah.
+- Jangan membalik gambar isyarat secara sembarangan; orientasi mengikuti penjelasan sumber.
+- Materi harus memiliki sumber, halaman, dan catatan pemeriksaan admin.
+- Angka 90,8% pada R-01 adalah hasil bukti konsep pemeriksa gerak harakat dari 120 percobaan oleh satu peraga dengar. Bukan akurasi pengenalan seluruh huruf, bukan hasil uji bersama anak Tuli, dan bukan hasil aplikasi tim ini.
+- Jangan menganggap daftar pustaka R-01 sebagai sumber yang semuanya sudah diverifikasi ulang oleh tim.
+
+3. LATAR BELAKANG DAN MASALAH
+IsyaratQu membantu pengguna mempelajari huruf hijaiyah dan isyaratnya melalui materi visual, praktik, dan kuis. Fokusnya anak tunarungu mulai sekitar usia empat tahun dengan pendampingan orang tua/guru; pemula lain juga dapat belajar.
+Buku rujukan menyediakan materi. Aplikasi mengaturnya menjadi kegiatan singkat: memilih pelajaran, melihat contoh, mencoba, mengulang, dan melihat catatan kegiatan.
+Masalah utama:
+M-01 Materi perlu tersusun dan mudah diulang.
+M-02 Anak memerlukan petunjuk visual sederhana tanpa ketergantungan suara.
+M-03 Kegiatan belajar perlu tersimpan konsisten.
+M-04 Admin memerlukan pengelolaan konten berdasarkan rujukan.
+M-05 Kamera memerlukan batas kemampuan yang jujur agar tidak memberikan koreksi keliru.
+Aplikasi mendampingi pembelajaran dan tidak menggantikan pengajar.
+
+4. TUJUAN DAN UKURAN KEBERHASILAN
+OBJ-01 Menyediakan seluruh item hijaiyah dalam inventaris yang disepakati dengan gambar isyarat yang diperiksa.
+OBJ-02 Menyediakan kategori huruf, harakat, dan gabungan yang telah diterbitkan.
+OBJ-03 Mendukung melihat contoh dan berlatih melalui kamera tanpa menyimpan rekaman mentah.
+OBJ-04 Menilai kuis sesuai kunci di backend.
+OBJ-05 Menampilkan kembali progres setelah logout dan login ulang.
+OBJ-06 Memungkinkan Admin membuat, mengoreksi, dan menarik konten; materi dan kuis yang lengkap serta lolos validasi backend diterbitkan otomatis saat penyimpanan final.
+OBJ-07 Menjalankan alur utama pada website dan Android melalui backend yang sama.
+Keberhasilan teknis tidak membuktikan peningkatan kemampuan membaca; efektivitas pendidikan memerlukan pengujian tersendiri bersama pengguna.
+
+5. PENGGUNA DAN HAK AKSES
+Pengunjung: pengenalan aplikasi/metode, bantuan, login, registrasi.
+Pengguna belajar: materi terbit, latihan, kuis, profil dan progres sendiri.
+Pendamping: mendampingi langsung; belum ada akun atau dashboard khusus.
+Admin: mengelola pengguna, materi, media, kuis, serta melihat laporan progres.
+Registrasi publik tidak boleh membuat admin. Hak admin ditetapkan terpisah.
+Usulan login (belum keputusan final): nama panggilan, nama pengguna, password; pembuatan akun anak bersama pendamping. Email dan pemulihan akun masih perlu ditentukan.
+
+6. RUANG LINGKUP VERSI PAMERAN
+WAJIB:
+S-01 Registrasi, login, logout dan pembatasan hak akses.
+S-02 Beranda dan empat menu sesuai identitas desain tim.
+S-03 Materi hijaiyah lengkap menurut inventaris sumber yang dikunci tim.
+S-04 Materi awal harakat dan gabungan sederhana dari sumber tersedia; jumlah pastinya dicatat pada inventaris.
+S-05 Gambar isyarat yang diperiksa, dapat dilihat ulang/diperbesar.
+S-06 Latihan meniru contoh dengan kamera dan petunjuk visual.
+S-07 Kuis visual berupa pilihan huruf/gambar isyarat sesuai materi.
+S-08 Progres dan riwayat tersimpan di MySQL.
+S-09 Dashboard admin untuk pengelolaan konten, pengguna, dan laporan.
+S-10 Website dan Android terhubung ke backend lokal.
+
+PENGEMBANGAN BERIKUTNYA:
+S-L01 Akun/dashboard orang tua atau guru.
+S-L02 Hosting publik.
+S-L03 Unduhan materi offline dan sinkronisasi.
+S-L04 Video peragaan bila tersedia dan diperiksa.
+S-L05 Cakupan bacaan lanjutan yang lebih luas.
+S-L06 Pengenalan otomatis bentuk tangan, gerak harakat, lalu gabungannya, setelah dataset/model/pengujian tersedia.
+S-L07 Rekomendasi pengulangan berdasarkan kesalahan yang benar-benar dinilai.
+S-L08 Evaluasi penggunaan lebih luas bersama komunitas Tuli.
+Penilaian otomatis bukan syarat menggantikan alur belajar versi pameran: pengguna telah mengizinkan latihan meniru contoh terlebih dahulu.
+Daftar lengkap hijaiyah mengikuti inventaris sumber, bukan asumsi jumlah kartu tertentu.
+
+7. KEBUTUHAN FUNGSIONAL
+FR-01 Sistem menyediakan registrasi, login, logout, dan pesan kesalahan yang jelas.
+FR-02 Beranda menyediakan akses belajar, latihan, kuis, dan materi terakhir berdasarkan data nyata pengguna.
+FR-03 Belajar menampilkan kategori serta urutan yang disarankan.
+FR-04 Pengguna bebas memilih materi tanpa wajib membuka tahap sebelumnya.
+FR-05 Detail memuat huruf/tanda, nama, gambar isyarat, petunjuk, dan sumber.
+FR-06 Gambar dapat diperbesar tanpa perubahan orientasi atau pemotongan bagian tangan penting.
+FR-07 Pengguna dapat menandai kegiatan mempelajari materi sebagai selesai dan membuka ulang materi.
+FR-08 Kamera diakses setelah pengguna memilih latihan dan mengizinkan akses perangkat.
+FR-09 Layar latihan menampilkan contoh dan petunjuk posisi perangkat/tangan.
+FR-10 Penolakan izin atau kamera tidak tersedia ditangani dengan pesan dan akses kembali ke materi.
+FR-11 Kamera dihentikan ketika pengguna meninggalkan latihan.
+FR-12 Kuis menyediakan soal visual dan pilihan jawaban sesuai materi.
+FR-13 Backend memeriksa jawaban dan menghitung hasil; jangan mempercayai skor kiriman frontend.
+FR-14 Pengguna dapat mengulang kuis; tiap percobaan mempunyai riwayat tersendiri.
+FR-15 Progres membedakan materi selesai, hasil kuis, dan kegiatan praktik.
+FR-16 Pengguna hanya mengakses/mengubah data miliknya sendiri.
+FR-17 Admin mengelola kategori, materi, urutan, gambar dan rujukan.
+FR-18 Admin mengelola soal, pilihan, kunci dan pembahasan singkat.
+FR-19 Admin melihat pengguna dan laporan progres tanpa melihat password asli.
+FR-20 Materi/soal menggunakan status internal draf atau terbit; hanya konten terbit tersedia bagi pengguna. Sistem menerbitkan materi atau versi kuis secara otomatis setelah penyimpanan final berhasil dan semua validasi kelengkapan terpenuhi. UI Admin menampilkan status ketersediaan **Tersedia** atau **Tidak Tersedia** (`published` = Tersedia; `draft`/`withdrawn` = Tidak Tersedia). Tidak ada telaah atau persetujuan publikasi manual. Data lama tidak diterbitkan massal dan harus diperiksa sebelum diaktifkan.
+FR-21 Popup Lumi dan Mimi menyediakan bantuan yang bisa ditutup dan dibuka kembali.
+FR-22 Halaman menangani loading, kosong, kegagalan koneksi dan retry.
+Video opsional: jangan menampilkan tombol putar seolah berfungsi ketika video belum tersedia.
+
+8. ATURAN PEMBELAJARAN DAN DATA HASIL
+BR-01 Materi mengikuti kitabah, menyimpan sumber dan nomor halaman.
+BR-02 Backend memvalidasi tulisan Arab, petunjuk, sumber dan halaman rujukan materi, serta pertanyaan, pilihan dan kunci kuis sebelum publikasi otomatis. Setiap materi harus memiliki media pengajaran yang file-nya tersimpan dan dapat dibaca: Kenali Harakat menerima minimal satu JPG/PNG atau MP4; Kenali Huruf, Gabungkan, dan Baca Bertahap memerlukan minimal satu gambar JPG/PNG. Video pada kategori selain Kenali Harakat bersifat tambahan. Validasi teknis ini bukan telaah atau persetujuan manual dan bukan klaim pentashihan resmi.
+BR-03 Maskot dekoratif tidak menjadi contoh isyarat.
+BR-04 Membuka halaman tidak otomatis menyelesaikan materi.
+BR-05 Selesai mempelajari materi berarti kegiatan ditandai selesai, bukan bukti penguasaan.
+BR-06 Kamera tanpa model hanya mencatat kegiatan praktik, tanpa skor ketepatan.
+BR-07 Nilai kuis dihitung dari jawaban nyata dan kunci pada versi percobaan tersebut.
+BR-08 Pengulangan tidak menghapus percobaan lama.
+BR-09 Perubahan soal/kunci tidak mengubah hasil lama secara diam-diam.
+BR-10 Penarikan materi tidak memutus riwayat pengguna yang terkait.
+BR-11 Harakat bergerak menggunakan urutan gambar/panah sumber dan teks; gambar tunggal tidak cukup jika arah gerak menjadi ambigu.
+BR-12 Aplikasi mendampingi pengguna dan tidak menggantikan pengajar.
+BR-13 Bila penilaian otomatis ditambahkan, bedakan sesuai, perlu diperbaiki, dan belum dapat dinilai. Kamera buruk tidak otomatis berarti pengguna salah.
+BR-14 Data demonstrasi/sintetis harus ditandai; jangan dipresentasikan sebagai hasil belajar pengguna nyata.
+
+9. ALUR UTAMA
+Alur belajar:
+1 Pengunjung melihat pengenalan.
+2 Registrasi/login dibantu pendamping.
+3 Memilih materi dari Beranda atau Belajar.
+4 Melihat huruf, contoh isyarat, dan petunjuk.
+5 Mengulang atau memperbesar contoh.
+6 Berlatih meniru, dengan kamera sebagai pilihan kegiatan.
+7 Mengerjakan kuis.
+8 Melihat hasil dan progres tersimpan.
+Alur admin:
+1 Login Admin.
+2 Isi dan simpan informasi, media, serta sumber materi; materi tetap tidak terlihat oleh pelajar sampai seluruh komponen wajib tersimpan.
+3 Simpan materi lengkap; backend memvalidasi dan menerbitkannya otomatis dalam transaksi finalisasi.
+4 Susun kuis beserta seluruh soal dan pilihan pada versi kerja; kuis tetap tidak terlihat oleh pelajar selama penyusunan.
+5 Simpan final kuis; backend memvalidasi semua soal dan menerbitkan versi lengkap secara atomik.
+6 Periksa tampilan pengguna dan laporan, lalu koreksi atau tarik konten jika bermasalah. Koreksi materi terbit mempertahankan status published setelah validasi berhasil.
+
+10. TAMPILAN DAN AKSESIBILITAS
+UI-01 Acuan visual R-05; bukan mockup generasi sebelumnya yang belum disepakati.
+UI-02 Pertahankan identitas notebook, banner, warna, serta maskot Lumi dan Mimi.
+UI-03 Empat menu: Beranda, Belajar, Latihan, Progres. Profil melalui avatar atas.
+UI-04 Website memakai sidebar dan ruang desktop; Android memakai navigasi bawah dan kartu ringkas. Jangan sekadar mengecilkan desktop.
+UI-05 Instruksi Bahasa Indonesia singkat dengan kata kerja jelas: Lihat Contoh, Mulai Latihan, Pilih Jawaban.
+UI-06 Petunjuk menggabungkan gambar dan teks; jangan mengasumsikan anak empat tahun bisa membaca mandiri.
+UI-07 Seluruh kegiatan utama dapat dipahami tanpa suara.
+UI-08 Status memakai teks/ikon selain warna.
+UI-09 Tulisan Arab, titik, harakat, arah baca dan penyambungan diperiksa.
+UI-10 Maskot/popup tidak menutupi contoh atau tombol. Bantuan dapat ditutup dan dipanggil kembali; tidak berulang pada setiap perpindahan.
+UI-11 Animasi singkat, tidak berkedip mengganggu, dapat dikurangi.
+UI-12 Contoh isyarat dan tangan pengguna menjadi fokus layar latihan.
+UI-13 Palet/aset mengikuti revisi desain yang dikunci tim; perubahan estetika tidak boleh mengubah kebutuhan fitur.
+
+11. KEBUTUHAN DATA DAN TEKNIS
+Entitas konseptual (bukan skema final):
+- akun dan peran;
+- kategori dan materi;
+- urutan, status publikasi, rujukan dan pemeriksaan;
+- media pembelajaran;
+- soal, pilihan, kunci dan versi;
+- percobaan kuis beserta jawaban;
+- status kegiatan materi;
+- riwayat latihan beserta jenis penilaian;
+- catatan perubahan admin.
+NFR-01 Website dan Android memakai API/database sama saat diarahkan ke server sama.
+NFR-02 Validasi sesi, peran, kepemilikan data dan masukan dilakukan di server.
+NFR-03 Password disimpan sebagai hash, bukan teks biasa.
+NFR-04 Foto/video mentah latihan tidak dikirim atau disimpan secara bawaan.
+NFR-05 Alur pameran tidak bergantung pada layanan daring yang belum disepakati.
+NFR-06 Kegagalan simpan diberitahukan; jangan tampilkan sukses sebelum server mengonfirmasi.
+NFR-07 Database dan folder IsyaratQu terpisah dari Banjir Sumbar.
+NFR-08 Siapkan struktur database, data materi, media dan panduan pemindahan ke laptop rekan.
+NFR-09 Konfigurasi lokal/password tidak dimasukkan ke repository.
+NFR-10 Teks dan gambar harus terbaca, tombol dapat digunakan, dan konten tidak overflow pada ukuran perangkat uji yang dicatat tim.
+NFR-11 Rekaman kamera bukan database dataset. Pengumpulan dataset kelak adalah kegiatan terpisah dengan sumber, izin, pemisahan data latih/validasi/uji dan evaluasi antarperaga yang jelas.
+Catatan lokal: tidak dihosting bukan berarti harus memakai internet publik. HP tetap memerlukan koneksi ke backend laptop melalui USB atau jaringan lokal. Database MySQL tetap menyimpan data setelah proses aplikasi ditutup.
+
+12. KRITERIA PENERIMAAN DAN PENGUJIAN
+AT-01 Registrasi/login/logout berjalan, akun tersimpan, hak akses sesuai (FR-01, FR-16).
+AT-02 Semua item inventaris hijaiyah tersedia dengan pasangan gambar/sumber benar (S-03, FR-05, BR-01/02).
+AT-03 Materi terbaca pada website/Android; bagian penting tidak terpotong (FR-06, UI-09, NFR-10).
+AT-04 Materi bisa dipilih bebas; rekomendasi urutan tetap tampil (FR-03/04).
+AT-05 Status selesai terbaca kembali setelah login ulang (FR-07/15, OBJ-05).
+AT-06 Hasil kuis benar dan tiap percobaan tersimpan terpisah (FR-12/13/14, BR-07/08/09).
+AT-07 Penolakan izin kamera tidak merusak navigasi atau akses materi (FR-10).
+AT-08 Akses kamera berhenti setelah meninggalkan latihan (FR-11).
+AT-09 Latihan tanpa model tidak menghasilkan skor/label ketepatan (BR-06).
+AT-10 Publikasi/penarikan konten mengubah visibilitas sesuai status (FR-20, BR-10).
+AT-11 Backend menolak akses admin/data orang lain oleh pengguna biasa (FR-16, NFR-02).
+AT-12 Backend mati menghasilkan pesan koneksi, bukan penggantian data nyata dengan contoh (FR-22, BR-14).
+AT-13 Kegiatan utama dapat dipahami tanpa suara (UI-07).
+AT-14 Website/Android dapat memakai backend laptop selama demonstrasi (NFR-01).
+AT-15 Paket dapat disiapkan pada laptop kedua mengikuti panduan (NFR-08).
+Catat perangkat, hasil, bukti dan batas setiap pemeriksaan. Build berhasil bukan bukti koneksi API atau keberhasilan UI. Tes mock bukan pengiriman nyata. Pengujian bersama anak/pendamping dicatat terpisah; jika belum dilakukan, jangan diklaim.
+
+13. RENCANA DAN PEMBAGIAN KERJA
+11-12 Desember: kunci BRD, inventaris, desain dan kontrak API.
+12-14 Desember: frontend/backend paralel; integrasikan login dan materi sejak awal.
+14-15 Desember: kuis, progres, admin dan media.
+15-16 Desember: kamera latihan dan pengujian website/Android.
+17 Desember: perbaikan akhir, backup, pemindahan dan latihan demo.
+18 Desember: pameran.
+Rencana ini target pengerjaan, bukan jaminan fitur telah selesai.
+Frontend: [anggota]. Backend/database: [anggota]. Konten, integrasi dan pengujian: bersama.
+
+14. RISIKO DAN PENANGANAN
+RIS-01 Waktu terbatas: utamakan alur lengkap login-materi-latihan-kuis-progres-admin; tunda penilaian otomatis yang belum siap.
+RIS-02 Materi salah: inventaris sumber dan pemeriksaan admin sebelum publikasi.
+RIS-03 Tidak ada video: gunakan gambar berurutan/panah yang jelas; jangan mengarang gerakan.
+RIS-04 Dataset belum ada: jangan menghasilkan skor ketepatan kamera atau mengklaim model tersedia.
+RIS-05 Koneksi HP: uji akses backend laptop sebelum pameran.
+RIS-06 Data hanya di satu laptop: siapkan paket database/media dan uji pemindahan.
+RIS-07 Prototipe berbeda platform: jaga kontrak API, aturan hasil, dan ID data konsisten.
+RIS-08 Teks sulit bagi anak: gunakan petunjuk visual singkat dengan pendampingan; lakukan uji penggunaan bila memungkinkan.
+
+15. PERUBAHAN DAN KEPUTUSAN TERBUKA
+Catat setiap perubahan: tanggal, ID kebutuhan, alasan, dampak frontend/backend/data/jadwal, keputusan tim.
+Tambahan modul, perubahan metode, penyimpanan rekaman, atau perluasan penilaian otomatis harus memperbarui BRD terlebih dahulu.
+Penyempurnaan tampilan diperbolehkan selama fungsi, kejelasan dan aksesibilitas dipertahankan.
+Belum diputuskan:
+OPEN-01 Bentuk login, kebutuhan email, pemulihan akun.
+OPEN-02 Daftar pasti hijaiyah dan jumlah materi harakat/gabungan pameran.
+OPEN-03 Revisi desain R-05 yang dikunci untuk implementasi.
+OPEN-04 Identitas/peran perangkat GitHub yang disebut Slop AI; jangan instal atau menebak dependency sebelum repository diketahui.
+OPEN-05 Identitas tim dan mata kuliah.
+OPEN-06 Rincian teknis API, skema, port dan perangkat uji.
+
+16. PETUNJUK PENGGUNAAN UNTUK CODEX
+- Baca BRD sebelum merancang atau mengubah fitur.
+- Perlakukan ini sebagai kebutuhan target, bukan bukti implementasi.
+- Jangan mengubah proyek Banjir Sumbar.
+- Gunakan R-05 sebagai referensi UI; terjemahkan komponennya ke Flutter, bukan menyisipkan HTML sebagai pengganti seluruh UI native.
+- Buat inventaris konten sebelum memasukkan materi. Pertahankan tulisan/gerakan sumber, halaman, status pemeriksaan dan ID stabil.
+- Kerjakan alur lengkap dan integrasi nyata; jangan menyatakan fungsi selesai hanya karena UI/mock berjalan.
+- Jangan menambah placeholder yang terlihat sebagai hasil penilaian, skor, atau data nyata.
+- Jangan menambah scope terbuka secara diam-diam. Tandai usulan dan keputusan yang belum final.
+- Laporkan file berubah, kebutuhan yang dipenuhi, pemeriksaan yang dijalankan dan batasnya.
+- Implementasi tabel/API harus menjaga riwayat, otorisasi dan data antarplatform.
+- Tidak ada instruksi pada dokumen ini untuk mengirim pesan, mengunggah data pribadi, melakukan hosting atau publikasi otomatis.
+
+AKHIR DOKUMEN
